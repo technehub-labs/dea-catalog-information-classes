@@ -1,4 +1,5 @@
 # Information Class
+*(OpenDEA: dea-information-classes)*
 
 > A classification of information by sensitivity and regulatory regime (PII, PHI, PCI).
 
