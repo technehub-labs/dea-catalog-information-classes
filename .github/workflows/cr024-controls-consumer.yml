@@ -1,0 +1,67 @@
+name: cr024-controls-consumer
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  controls-reference-qualification:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Information Classes consumer
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check out pinned central governance validator
+        uses: actions/checkout@v4
+        with:
+          repository: technehub-labs/dea-governance
+          ref: bffa47028a629f202412d2abff147713d98af344
+          path: governance
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependencies
+        run: python -m pip install pyyaml jsonschema
+      - name: Validate canonical InformationClass records
+        run: |
+          python - <<'PY'
+          import glob,json,sys,yaml,jsonschema
+          schema=json.load(open("schemas/entity.schema.json",encoding="utf-8"))
+          jsonschema.Draft7Validator.check_schema(schema)
+          validator=jsonschema.Draft7Validator(schema)
+          paths=sorted(glob.glob("entities/v1-alpha/*/*.yaml"))
+          records=[p for p in paths if not p.endswith("README.yaml")]
+          failures=0
+          for path in records:
+              doc=yaml.safe_load(open(path,encoding="utf-8"))
+              for error in validator.iter_errors(doc):
+                  print(f"{path}: {list(error.absolute_path)} {error.message}")
+                  failures+=1
+          print(f"InformationClass schema: {len(records)} records; {failures} errors")
+          sys.exit(1 if failures else 0)
+          PY
+      - name: Validate preserved Control relationships
+        run: python scripts/check_control_references.py
+      - name: Prepare exact historical and current Controls snapshots
+        run: python governance/registers/prepare_catalog_snapshots.py --pins .cr024/consumer-pins.yaml
+      - name: Run central CR-024 validator
+        run: |
+          mkdir -p artifacts
+          python governance/registers/check_cross_catalog_refs.py \
+            --portfolio governance/registers/catalog-portfolio.yaml \
+            --pins .cr024/consumer-pins.yaml \
+            --consumer-root entities/v1-alpha \
+            --report artifacts/cr024-controls.json
+      - name: Assert complete acceptance set
+        run: python scripts/check_cr024_controls_report.py artifacts/cr024-controls.json
+      - name: Upload qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cr024-information-classes-controls-qualification
+          path: artifacts/cr024-controls.json
+          if-no-files-found: warn
