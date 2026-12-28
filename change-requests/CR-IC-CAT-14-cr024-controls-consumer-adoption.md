@@ -1,4 +1,4 @@
-# CR-IC-CAT-14 — CR-024 Controls consumer adoption
+# CR-IC-CAT-14 - CR-024 Controls consumer adoption
 
 | Field | Value |
 |---|---|
