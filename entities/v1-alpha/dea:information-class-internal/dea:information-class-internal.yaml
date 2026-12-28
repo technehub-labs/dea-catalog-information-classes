@@ -10,9 +10,19 @@ handling_requirements:
   - Access limited to enterprise personnel and authorized third parties.
   - Disclosure outside the enterprise requires the owner's approval.
 mandated_controls:
-  - control: dea:control-workforce-access-management
+  - catalog_ref:
+      catalog: urn:opendea:catalog:controls
+      pinned_version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      entity_id: dea:control-workforce-access-management
+      lifecycle_status: active
+      role: guardrail
     requirement: "Limit access to enterprise personnel and authorized third parties via access management."
-  - control: dea:control-disclosure-approval
+  - catalog_ref:
+      catalog: urn:opendea:catalog:controls
+      pinned_version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      entity_id: dea:control-disclosure-approval
+      lifecycle_status: active
+      role: guardrail
     requirement: "Require information-owner approval for any disclosure outside the enterprise."
 retention: Per the enterprise records-retention schedule.
 governance:

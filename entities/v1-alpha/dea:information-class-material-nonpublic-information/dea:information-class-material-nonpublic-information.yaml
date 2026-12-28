@@ -12,13 +12,33 @@ handling_requirements:
   - Encryption in transit and at rest.
   - Controlled and logged dissemination only; selective disclosure to outsiders requires Regulation-FD-compliant public disclosure.
 mandated_controls:
-  - control: dea:control-insider-list-management
+  - catalog_ref:
+      catalog: urn:opendea:catalog:controls
+      pinned_version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      entity_id: dea:control-insider-list-management
+      lifecycle_status: active
+      role: guardrail
     requirement: "Restrict access to duty-bound persons under a written insider-listing policy."
-  - control: dea:control-trading-restriction-enforcement
+  - catalog_ref:
+      catalog: urn:opendea:catalog:controls
+      pinned_version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      entity_id: dea:control-trading-restriction-enforcement
+      lifecycle_status: active
+      role: guardrail
     requirement: "Enforce trading windows and restricted lists; prohibit personal trading on MNPI."
-  - control: dea:control-encryption-at-rest-and-transit
+  - catalog_ref:
+      catalog: urn:opendea:catalog:controls
+      pinned_version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      entity_id: dea:control-encryption-at-rest-and-transit
+      lifecycle_status: active
+      role: guardrail
     requirement: "Apply encryption in transit and at rest."
-  - control: dea:control-controlled-dissemination
+  - catalog_ref:
+      catalog: urn:opendea:catalog:controls
+      pinned_version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      entity_id: dea:control-controlled-dissemination
+      lifecycle_status: active
+      role: guardrail
     requirement: "Control and log dissemination; require Regulation-FD-compliant disclosure for selective disclosure."
 retention: Per the securities-compliance retention schedule; insider lists retained for the statutory period.
 governance:

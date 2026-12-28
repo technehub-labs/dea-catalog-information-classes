@@ -12,13 +12,33 @@ handling_requirements:
   - Encryption in transit and at rest over public networks.
   - Quarterly vulnerability scans on in-scope systems.
 mandated_controls:
-  - control: dea:control-sensitive-authentication-data-prohibition
+  - catalog_ref:
+      catalog: urn:opendea:catalog:controls
+      pinned_version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      entity_id: dea:control-sensitive-authentication-data-prohibition
+      lifecycle_status: active
+      role: guardrail
     requirement: "Prohibit storage of sensitive authentication data after authorization."
-  - control: dea:control-role-based-access-with-unique-ids
+  - catalog_ref:
+      catalog: urn:opendea:catalog:controls
+      pinned_version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      entity_id: dea:control-role-based-access-with-unique-ids
+      lifecycle_status: active
+      role: guardrail
     requirement: "Restrict access to justified roles and assign unique ids per user."
-  - control: dea:control-encryption-at-rest-and-transit
+  - catalog_ref:
+      catalog: urn:opendea:catalog:controls
+      pinned_version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      entity_id: dea:control-encryption-at-rest-and-transit
+      lifecycle_status: active
+      role: guardrail
     requirement: "Apply encryption in transit and at rest over public networks."
-  - control: dea:control-quarterly-vulnerability-scanning
+  - catalog_ref:
+      catalog: urn:opendea:catalog:controls
+      pinned_version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      entity_id: dea:control-quarterly-vulnerability-scanning
+      lifecycle_status: active
+      role: guardrail
     requirement: "Run quarterly vulnerability scans on in-scope systems."
 retention: Per PCI DSS and card-brand retention limits; sensitive authentication data is never retained.
 governance:

@@ -1,81 +1,53 @@
 #!/usr/bin/env python3
-"""Gate 10: machine-readable control references (CR-IC-CAT-09).
+"""Gate 10: validate CR-024 embedded Control references (CR-IC-CAT-14).
 
-Each mandated_controls[] entry on a class record pairs the class-side
-obligation with the canonical Control id it references in
-dea-catalog-controls (entity dea:entity-control, alias CTL).
-
-Two-stage enforcement:
-
-- Stage 1 (now): id form. Every entry's control id must match the
-  canonical CTL form ^dea:control-[a-z0-9-]+$, and every entry must
-  carry a non-empty obligation-phrased requirement. The controls
-  catalogue is an unpopulated scaffold, so resolution is deferred.
-- Stage 2 (when CTL records land): resolution. The gate consults
-  reconciliation/control-reference-registry.yaml, which maps each
-  referenced control id to the CTL catalogue's canonical index. An id
-  absent from the registry activates resolution as a finding.
-
-Run: python3 scripts/check_control_references.py
+InformationClass records own the one-way mandated_controls relationship.
+The five-field catalog_ref is the sole cross-catalogue target assertion;
+the obligation text remains local to the InformationClass record.
 """
-
 from __future__ import annotations
-
-import glob
-import re
-import sys
+import glob, re, sys
 from pathlib import Path
-
 import yaml
 
-REPO = Path(__file__).resolve().parent.parent
-RECORD_GLOB = "entities/v1-alpha/**/*.yaml"
-REGISTRY_PATH = REPO / "reconciliation" / "control-reference-registry.yaml"
+ROOT=Path(__file__).resolve().parent.parent
+PATTERN="entities/v1-alpha/**/*.yaml"
+ID_RE=re.compile(r"^dea:control-[a-z0-9-]+$")
+CATALOG="urn:opendea:catalog:controls"
+PIN="git-43664b432bc44f81b67a2649ec25fa220b254e05"
+KEYS={"catalog","pinned_version","entity_id","lifecycle_status","role"}
 
-CONTROL_ID_RE = re.compile(r"^dea:control-[a-z0-9-]+$")
-
-
-def main() -> int:
-    findings: list[str] = []
-    referenced: set[str] = set()
-
-    for f in sorted(glob.glob(str(REPO / RECORD_GLOB), recursive=True)):
-        doc = yaml.safe_load(Path(f).read_text(encoding="utf-8")) or {}
-        rid = doc.get("id") or str(Path(f))
-        for i, entry in enumerate(doc.get("mandated_controls") or []):
-            cid = entry.get("control") or ""
-            req = str(entry.get("requirement") or "").strip()
-            if not CONTROL_ID_RE.match(cid):
-                findings.append(f"{rid}: mandated_controls[{i}] control {cid!r} does not match the canonical CTL id form")
-                continue
-            referenced.add(cid)
-            if not req:
-                findings.append(f"{rid}: mandated_controls[{i}] ({cid}) has no requirement text")
-
-    registry = {}
-    stage2 = False
-    if REGISTRY_PATH.exists():
-        rdoc = yaml.safe_load(REGISTRY_PATH.read_text(encoding="utf-8")) or {}
-        registry = {e["id"]: e for e in (rdoc.get("entries") or []) if isinstance(e, dict) and "id" in e}
-        stage2 = bool(rdoc.get("resolution_active"))
-
-    print(f"Referenced control ids: {len(referenced)} (unique)")
-    print(f"Resolution stage: {'2 (active)' if stage2 else '1 (id-form only; CTL catalogue unpopulated)'}")
-
-    if stage2:
-        for cid in sorted(referenced):
-            if cid not in registry:
-                findings.append(f"control {cid!r} does not resolve against the control-reference registry")
-
+def main():
+    findings=[]; refs=set(); count=0
+    for raw in sorted(glob.glob(str(ROOT/PATTERN),recursive=True)):
+        path=Path(raw)
+        if path.name=="README.md": continue
+        try: doc=yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        except yaml.YAMLError as e:
+            findings.append(f"{path}: YAML parse error: {e}"); continue
+        if doc.get("type")!="InformationClass": continue
+        for i,entry in enumerate(doc.get("mandated_controls") or []):
+            count+=1
+            ref=entry.get("catalog_ref") if isinstance(entry,dict) else None
+            if not isinstance(ref,dict) or set(ref)!=KEYS:
+                findings.append(f"{doc.get('id')}: mandated_controls[{i}] must contain exactly one five-field catalog_ref"); continue
+            if ref.get("catalog")!=CATALOG or ref.get("pinned_version")!=PIN:
+                findings.append(f"{doc.get('id')}: mandated_controls[{i}] has an unapproved Controls scope or pin")
+            eid=ref.get("entity_id","")
+            if not isinstance(eid,str) or not ID_RE.fullmatch(eid):
+                findings.append(f"{doc.get('id')}: mandated_controls[{i}] has invalid Control identity {eid!r}")
+            if ref.get("lifecycle_status")!="active" or ref.get("role")!="guardrail":
+                findings.append(f"{doc.get('id')}: mandated_controls[{i}] must declare active/guardrail")
+            if not str(entry.get("requirement") or "").strip():
+                findings.append(f"{doc.get('id')}: mandated_controls[{i}] has no obligation text")
+            refs.add(eid)
+    print(f"InformationClass relationship instances: {count}")
+    print(f"Distinct Control identities: {len(refs)}")
+    if count!=27: findings.append(f"expected 27 preserved relationship instances, found {count}")
+    if len(refs)!=20: findings.append(f"expected 20 distinct Control identities, found {len(refs)}")
     if findings:
-        print("Control-reference findings:")
-        for f in findings:
-            print(f"  - FAIL: {f}")
-    else:
-        print("  OK: control references well-formed")
+        for item in findings: print("FAIL:",item)
+    else: print("OK: all InformationClass-owned Control references conform")
     print(f"Findings: {len(findings)}")
     return 1 if findings else 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())
+if __name__=="__main__": sys.exit(main())

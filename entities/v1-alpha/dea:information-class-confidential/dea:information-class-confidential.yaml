@@ -11,11 +11,26 @@ handling_requirements:
   - Encryption in transit and at rest.
   - Disclosure events are logged and reviewed.
 mandated_controls:
-  - control: dea:control-need-to-know-access
+  - catalog_ref:
+      catalog: urn:opendea:catalog:controls
+      pinned_version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      entity_id: dea:control-need-to-know-access
+      lifecycle_status: active
+      role: guardrail
     requirement: "Enforce need-to-know access with information-owner approval."
-  - control: dea:control-encryption-at-rest-and-transit
+  - catalog_ref:
+      catalog: urn:opendea:catalog:controls
+      pinned_version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      entity_id: dea:control-encryption-at-rest-and-transit
+      lifecycle_status: active
+      role: guardrail
     requirement: "Apply encryption in transit and at rest."
-  - control: dea:control-disclosure-logging
+  - catalog_ref:
+      catalog: urn:opendea:catalog:controls
+      pinned_version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      entity_id: dea:control-disclosure-logging
+      lifecycle_status: active
+      role: guardrail
     requirement: "Log and review disclosure events."
 retention: Per the enterprise records-retention schedule; legal-hold overrides destruction.
 governance:

@@ -4,7 +4,7 @@ catalog:
     candidates: 0
     canonical: 8
     entities: 8
-    open_change_requests: 13
+    open_change_requests: 14
     research_files: 0
     retired: 0
   cross_cutting:
@@ -20,7 +20,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: dea:information-class-confidential
-    last_modified: '2026-10-31'
+    last_modified: '2026-12-28'
     lifecycle_status: active
     path: entities/v1-alpha/dea:information-class-confidential/dea:information-class-confidential.yaml
     research_count: 0
@@ -31,7 +31,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: dea:information-class-internal
-    last_modified: '2026-10-31'
+    last_modified: '2026-12-28'
     lifecycle_status: active
     path: entities/v1-alpha/dea:information-class-internal/dea:information-class-internal.yaml
     research_count: 0
@@ -42,7 +42,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: dea:information-class-material-nonpublic-information
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-28'
     lifecycle_status: active
     path: entities/v1-alpha/dea:information-class-material-nonpublic-information/dea:information-class-material-nonpublic-information.yaml
     research_count: 0
@@ -53,7 +53,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: dea:information-class-pci
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-28'
     lifecycle_status: active
     path: entities/v1-alpha/dea:information-class-pci/dea:information-class-pci.yaml
     research_count: 0
@@ -64,7 +64,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: dea:information-class-phi
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-28'
     lifecycle_status: active
     path: entities/v1-alpha/dea:information-class-phi/dea:information-class-phi.yaml
     research_count: 0
@@ -75,7 +75,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: dea:information-class-pii
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-28'
     lifecycle_status: active
     path: entities/v1-alpha/dea:information-class-pii/dea:information-class-pii.yaml
     research_count: 0
@@ -86,7 +86,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: dea:information-class-public
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-28'
     lifecycle_status: active
     path: entities/v1-alpha/dea:information-class-public/dea:information-class-public.yaml
     research_count: 0
@@ -97,7 +97,7 @@ catalog:
   - candidate_count: 0
     canonical_count: 1
     id: dea:information-class-trade-secret
-    last_modified: '2026-10-29'
+    last_modified: '2026-12-28'
     lifecycle_status: active
     path: entities/v1-alpha/dea:information-class-trade-secret/dea:information-class-trade-secret.yaml
     research_count: 0

@@ -1,0 +1,22 @@
+schema_version: "1.0.0"
+# Owner-confirmed immutable bootstrap pin; label is not a published release.
+catalogs:
+  urn:opendea:catalog:controls:
+    repository: technehub-labs/dea-catalog-controls
+    declaration:
+      records_glob: entities/v1-alpha/dea:control-*/dea:control-*.yaml
+      id_field: id
+      lifecycle_field: lifecycle_status
+      admission_field: null
+    pinned:
+      version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      commit: 43664b432bc44f81b67a2649ec25fa220b254e05
+      path: snapshots/controls-pinned
+    current:
+      version: git-43664b432bc44f81b67a2649ec25fa220b254e05
+      commit: 43664b432bc44f81b67a2649ec25fa220b254e05
+      path: snapshots/controls-current
+source_scan:
+  extensions: [".yaml", ".yml"]
+  exclude_paths: []
+  exclude_globs: [".git/**", ".github/**", ".cr024/**"]
