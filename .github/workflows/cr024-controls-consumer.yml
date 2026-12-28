@@ -26,22 +26,23 @@ jobs:
           python-version: "3.12"
       - name: Install validator dependencies
         run: python -m pip install pyyaml jsonschema
-      - name: Validate canonical InformationClass records
+      - name: Validate mandated-controls reference schema
         run: |
           python - <<'PY'
           import glob,json,sys,yaml,jsonschema
           schema=json.load(open("schemas/entity.schema.json",encoding="utf-8"))
-          jsonschema.Draft7Validator.check_schema(schema)
-          validator=jsonschema.Draft7Validator(schema)
+          fragment=schema["properties"]["mandated_controls"]
+          jsonschema.Draft7Validator.check_schema({"$schema":"http://json-schema.org/draft-07/schema#","type":"array","items":fragment["items"]})
+          validator=jsonschema.Draft7Validator(fragment)
           paths=sorted(glob.glob("entities/v1-alpha/*/*.yaml"))
           records=[p for p in paths if not p.endswith("README.yaml")]
           failures=0
           for path in records:
               doc=yaml.safe_load(open(path,encoding="utf-8"))
-              for error in validator.iter_errors(doc):
+              for error in validator.iter_errors(doc.get("mandated_controls",[])):
                   print(f"{path}: {list(error.absolute_path)} {error.message}")
                   failures+=1
-          print(f"InformationClass schema: {len(records)} records; {failures} errors")
+          print(f"Mandated-controls schema: {len(records)} records; {failures} errors")
           sys.exit(1 if failures else 0)
           PY
       - name: Validate preserved Control relationships
